@@ -1,15 +1,34 @@
 package net.papercometovo.viabedrockghostentitydefender.mixin;
 
-import net.minecraft.server.MinecraftServer;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import net.raphimc.viabedrock.api.model.entity.Entity;
+import net.raphimc.viabedrock.protocol.storage.EntityTracker;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.Shadow;
 
-@Mixin(MinecraftServer.class)
-public class ExampleMixin {
-	@Inject(at = @At("HEAD"), method = "loadLevel")
-	private void init(CallbackInfo info) {
-		// This code is injected into the start of MinecraftServer.loadLevel()V
+@Mixin(EntityTracker.class)
+public class MixinEntityTracker {
+	@Shadow
+	@Final
+    private Int2ObjectMap<Long> javaIdToUniqueId;
+
+	@Shadow
+	@Final
+	private Long2ObjectMap<Entity> entities;
+
+	/**
+	 * @author PaperCometOvO
+	 * @reason to fix NPE
+	 */
+	@Overwrite
+    public Entity getEntityByJid(int javaId) {
+		final Long uniqueId = this.javaIdToUniqueId.get(javaId);
+		if (uniqueId == null) {
+			return null;
+		}
+		return this.entities.get((long) this.javaIdToUniqueId.get(javaId));
 	}
 }

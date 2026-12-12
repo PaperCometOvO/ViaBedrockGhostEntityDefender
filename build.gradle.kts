@@ -29,6 +29,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+	implementation(files("libs/ViaBedrock-0.0.32-SNAPSHOT.jar"))
 }
 
 tasks.processResources {

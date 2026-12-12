@@ -3,7 +3,7 @@
 	"package": "net.papercometovo.viabedrockghostentitydefender.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"MixinEntityTracker"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,9 +1,9 @@
 # ViaBedrockGhostEntityDefender
 
-## Setup
+A simple mod which fixed the NPE of the getEntityByJid method in old ViaBedrock
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+It protects "dead" entities, ensuring that they won't be insulted XD
 
-## License
+It isn't suitable for new ViaBedrock, because it has already been fixed in the new one
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+So if you are using old ViaFabricPlus which doesn't include the NPE fix, this mod will help you

@@ -1,37 +1,27 @@
 {
 	"schemaVersion": 1,
 	"id": "viabedrockghostentitydefender",
-	"version": "${version}",
+	"version": "1.0",
 	"name": "ViaBedrockGhostEntityDefender",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "!",
 	"authors": [
-		"Me!"
+		"PaperCometOvO"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
+	"contact": {},
 	"license": "GPL-3.0",
-	"icon": "assets/viabedrockghostentitydefender/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"net.papercometovo.viabedrockghostentitydefender.ViaBedrockGhostEntityDefender"
 		],
-		"client": [
-			"net.papercometovo.viabedrockghostentitydefender.client.ViaBedrockGhostEntityDefenderClient"
-		]
+		"client": []
 	},
 	"mixins": [
-		"viabedrockghostentitydefender.mixins.json",
-		{
-			"config": "viabedrockghostentitydefender.client.mixins.json",
-			"environment": "client"
-		}
+		"viabedrockghostentitydefender.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4",
+		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
