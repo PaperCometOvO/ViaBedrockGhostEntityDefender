@@ -9,6 +9,7 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	maven("https://repo.viaversion.com/")
 }
 
 loom {
@@ -30,6 +31,9 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 	implementation(files("libs/ViaBedrock-0.0.32-SNAPSHOT.jar"))
+
+	// ViaVersion
+	implementation("com.viaversion:viaversion-common:5.12.3")
 }
 
 tasks.processResources {
